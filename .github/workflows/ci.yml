@@ -41,7 +41,7 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8000/admin/import)" = 401
           docker run -d --name web -p 8080:8080 xenoshin-portfolio:ci
           sleep 2
-          curl -fs http://127.0.0.1:8080/ | grep -q "I build and test the systems behind games"
+          curl -fs http://127.0.0.1:8080/ | grep -q "I build the tools and systems behind games"
           echo "smoke ok"
       - name: Restart, repeat-import and backup/restore drill (named volume, like the server)
         run: |
