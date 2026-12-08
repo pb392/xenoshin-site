@@ -6,11 +6,9 @@
   <title>Peter Balasis · Tools and systems for games</title>
   <meta name="description" content="Peter Balasis, NJIT student aiming for a game tools programmer internship. Projects with working code and the checks behind them.">
   <meta name="theme-color" content="#16122f">
-  <link rel="preload" href="/fonts/PixelifySans-Medium.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/fonts/Tektur-Medium.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add("js")</script>
-  <script src="/select.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -27,85 +25,29 @@
 
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="intro">
-      <p class="kicker">NJIT student, aiming for a game tools programmer internship</p>
-      <h1 id="intro">I build the tools and systems behind games.</h1>
-      <p class="lead">Gameplay systems, data tools and release pipelines, each backed by working code and the checks that prove it works.</p>
-      <div class="actions">
-        <a class="btn" href="#work">See my projects</a>
-        <a class="btn ghost" href="mailto:peterbalasis8@gmail.com">Email me</a>
+      <div>
+        <p class="kicker">NJIT student, aiming for a game tools programmer internship</p>
+        <h1 id="intro">I build the tools and systems behind games.</h1>
+        <p class="lead">Gameplay systems, data tools and release pipelines, each backed by working code and the checks that prove it works.</p>
+        <div class="actions">
+          <a class="btn" href="#work">See my projects</a>
+          <a class="btn ghost" href="mailto:peterbalasis8@gmail.com">Email me</a>
+        </div>
       </div>
+      <figure class="banner"><img src="/art/banner.png" alt="" width="240" height="80"></figure>
     </section>
 
-    <section id="work" class="select" aria-labelledby="work-title">
-      <h2 id="work-title">Choose a project</h2>
-      <ul class="select-row">
-        <li><button class="pick" type="button" aria-pressed="true" aria-controls="p-elestrals"><img src="/art/elestrals.svg" alt=""><span class="pick-name">Elestrals Meta Assistant</span><span class="gem live">Live</span></button></li>
-        <li><button class="pick" type="button" aria-pressed="false" aria-controls="p-stellar"><img src="/art/stellar.svg" alt=""><span class="pick-name">Team Stellar game</span><span class="gem progress">Team</span></button></li>
-        <li><button class="pick" type="button" aria-pressed="false" aria-controls="p-pipeline"><img src="/art/pipeline.svg" alt=""><span class="pick-name">Release pipeline</span><span class="gem done">Done</span></button></li>
-        <li><button class="pick" type="button" aria-pressed="false" aria-controls="p-marketforge"><img src="/art/marketforge.svg" alt=""><span class="pick-name">MarketForge AI</span><span class="gem progress">Team</span></button></li>
-        <li><button class="pick" type="button" aria-pressed="false" aria-controls="p-cpp"><img src="/art/cpp.svg" alt=""><span class="pick-name">Next: C++ tool</span><span class="gem planned">Planned</span></button></li>
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Projects</h2>
+      <!-- projects:start -->
+      <ul class="projects">
+        <li><a class="pcard" href="/projects/elestrals-rag.html"><img src="/art/elestrals.png" alt="" width="128" height="80"><span class="pname">Elestrals Meta Assistant</span><span class="gem live">Live app</span><span class="pline">Answers card-game questions and cites the exact result behind each answer.</span></a></li>
+        <li><a class="pcard" href="/projects/stellar.html"><img src="/art/stellar.png" alt="" width="128" height="80"><span class="pname">Team Stellar game</span><span class="gem progress">Team, Unity</span><span class="pline">Puzzles, dialogue and an objective database for a hotel puzzle game.</span></a></li>
+        <li><a class="pcard" href="/projects/ci-cd.html"><img src="/art/pipeline.png" alt="" width="128" height="80"><span class="pname">Release pipeline</span><span class="gem done">Done</span><span class="pline">Nothing reached users until unit, integration and browser tests passed.</span></a></li>
+        <li><a class="pcard" href="/projects/group.html"><img src="/art/marketforge.png" alt="" width="128" height="80"><span class="pname">MarketForge AI</span><span class="gem progress">IS373 group</span><span class="pline">My tests found two gaps in our listing tool; the team fixed both.</span></a></li>
+        <li><a class="pcard" href="/about.html#next"><img src="/art/cpp.png" alt="" width="128" height="80"><span class="pname">Next: C++ tool</span><span class="gem planned">Planned</span><span class="pline">Every studio posting I studied asks for C++, so it&#x27;s next.</span></a></li>
       </ul>
-
-      <article class="detail" id="p-elestrals" aria-labelledby="t-elestrals">
-        <img class="art" src="/art/elestrals.svg" alt="">
-        <div>
-          <h3 id="t-elestrals">Elestrals Meta Assistant</h3>
-          <p class="type">Solo project in Python, SQLite and Gemini</p>
-          <p>Ask a question about the Elestrals card game's tournament meta and get a short answer that cites the exact result, decklist or note behind it. When the data doesn't cover a question, it says so instead of guessing.</p>
-          <ul class="stats"><li><b>17/17</b>live test questions</li><li><b>7</b>sources</li><li><b>v1.0</b>released</li></ul>
-          <div class="actions">
-            <a class="btn" href="/projects/elestrals-rag.html">Case study</a>
-            <a class="btn ghost" href="https://rag.xenoshin.com">Open app</a>
-            <a class="btn ghost" href="https://github.com/pb392/xenoshin-site/tree/main/rag">Code</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="detail" id="p-stellar" aria-labelledby="t-stellar" hidden>
-        <img class="art" src="/art/stellar.svg" alt="">
-        <div>
-          <h3 id="t-stellar">Team Stellar game</h3>
-          <p class="type">Team of seven in Unity and C#</p>
-          <p>A puzzle game set in a hotel, built by IT286 programmers and AD463 artists. I built the padlock and combo lock puzzles, the dialogue, the tutorial, and a shared database for the game's objectives and tasks.</p>
-          <ul class="stats"><li><b>44</b>commits</li><li><b>5</b>systems</li></ul>
-          <div class="actions"><a class="btn" href="/projects/stellar.html">Case study</a></div>
-        </div>
-      </article>
-
-      <article class="detail" id="p-pipeline" aria-labelledby="t-pipeline" hidden>
-        <img class="art" src="/art/pipeline.svg" alt="">
-        <div>
-          <h3 id="t-pipeline">Tested release pipeline</h3>
-          <p class="type">Solo project with GitHub Actions and Docker</p>
-          <p>Nothing reached users until unit, integration and browser tests passed. A QA site updated first, and production only after review.</p>
-          <ul class="stats"><li><b>2</b>environments</li><li><b>3</b>kinds of tests</li></ul>
-          <div class="actions">
-            <a class="btn" href="/projects/ci-cd.html">Case study</a>
-            <a class="btn ghost" href="https://github.com/pb392/is373_ci_cd">Code</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="detail" id="p-marketforge" aria-labelledby="t-marketforge" hidden>
-        <img class="art" src="/art/marketforge.svg" alt="">
-        <div>
-          <h3 id="t-marketforge">MarketForge AI</h3>
-          <p class="type">IS373 group project, team of two</p>
-          <p>A tool that takes a small seller from product idea to reviewed print-on-demand listing. I wrote the test products and evaluation cases, ran them, and found two gaps the team then fixed.</p>
-          <ul class="stats"><li><b>5</b>evaluation cases</li><li><b>2</b>gaps found</li></ul>
-          <div class="actions"><a class="btn" href="/projects/group.html">Case study</a></div>
-        </div>
-      </article>
-
-      <article class="detail" id="p-cpp" aria-labelledby="t-cpp" hidden>
-        <img class="art" src="/art/cpp.svg" alt="">
-        <div>
-          <h3 id="t-cpp">Next: a C++ game tool</h3>
-          <p class="type">Not started</p>
-          <p>Every game studio posting I studied asks for C++, so a small, tested C++ tool is my next project. Until it exists, this site doesn't claim C++ experience.</p>
-          <div class="actions"><a class="btn ghost" href="/about.html#next">Why C++</a></div>
-        </div>
-      </article>
+      <!-- projects:end -->
     </section>
 
     <section aria-labelledby="aim-title">

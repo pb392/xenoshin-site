@@ -22,7 +22,7 @@ jobs:
       - name: RAG tests (core + web)
         run: python -m pytest -v rag/tests
       - name: Portfolio link and structure checks
-        run: python scripts/check_site.py
+        run: python scripts/check_site.py && python scripts/build_cards.py --check
       - name: Shell syntax
         run: |
           sh -n deploy/setup.sh && sh -n deploy/auto-deploy.sh && sh -n deploy/backup.sh
