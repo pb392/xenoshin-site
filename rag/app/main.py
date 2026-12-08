@@ -5,6 +5,7 @@ from __future__ import annotations
 import hmac
 import html
 import json
+import re
 import threading
 import time
 from collections import defaultdict, deque
@@ -13,11 +14,13 @@ from urllib.parse import quote
 
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 
 from .answer import AnswerResult, answer_question
 from .config import Settings, load_settings
 from .db import connect
-from .facts import STATUS_LABEL, slug
+from .facts import STATUS_LABEL, latest_tournament, slug
 from .importer import run_import
 from .providers import GeminiEmbedder, GeminiGenerator
 
@@ -32,8 +35,16 @@ EXAMPLES = [
     "Which decks run Neandersloth CoKhione?",
     "How many copies of Gorgon's Gaze were in the October 24 Premier winning deck?",
     "What archetype won the 2026 World Championship?",
-    "Which bosses are hardest to beat right now?",
+    "What is a Hestia Spiders deck?",
 ]
+# Questions the sources can't answer. The app should say so instead of guessing.
+OUTSIDE_EXAMPLES = [
+    "Who won the December 5 Premier?",
+    "Which deck will win the next Premier?",
+    "What is the card text of Hermes' Trickery?",
+]
+STATIC_DIR = Path(__file__).parent / "static"
+ELEMENTS = {"fire", "water", "earth", "wind", "thunder", "frost", "lunar", "solar"}
 
 
 class RateLimiter:
@@ -73,6 +84,7 @@ def create_app(settings: Settings | None = None, embedder=None, generator=None, 
     limiter = RateLimiter(settings.per_ip_per_minute, settings.global_per_day)
     db_lock = threading.Lock()
     app = FastAPI(title="Elestrals Meta Assistant", docs_url=None, redoc_url=None)
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
     def client_key(request: Request) -> str:
         # Traefik appends the real client address last; earlier entries can be forged by the client.
@@ -132,13 +144,16 @@ def create_app(settings: Settings | None = None, embedder=None, generator=None, 
 
     @app.get("/", response_class=HTMLResponse)
     def home(request: Request, q: str = "") -> str:
-        body = _ask_form(q) + _examples()
+        body = _ask_form(q)
         if q:
             result = ask(q, request)
-            body += f'<p class="notice" role="alert">{html.escape(result)}</p>' if isinstance(result, str) else _render_answer(result)
+            body += f'<p class="notice" role="alert">{html.escape(result)}</p>' if isinstance(result, str) else _render_answer(result, q)
+            body += _examples()
         else:
-            body += _intro()
-        return _page("Elestrals Meta Assistant", body, settings.commit)
+            body += _examples()
+            with db_lock:
+                body += _intro(conn)
+        return _page("Ask", body, settings.commit, "/")
 
     @app.get("/sources", response_class=HTMLResponse)
     def sources() -> str:
@@ -146,8 +161,8 @@ def create_app(settings: Settings | None = None, embedder=None, generator=None, 
             rows = conn.execute("SELECT * FROM sources ORDER BY id").fetchall()
         items = "".join(
             f"<tr><td><a href='/sources/{quote(r['id'])}'>{html.escape(r['id'])}</a></td><td>{html.escape(r['title'])}</td>"
-            f"<td>{html.escape(r['owner'])}</td><td>{html.escape(STATUS_LABEL.get(r['status'], r['status']))}</td>"
-            f"<td>v{r['version']} · checked {html.escape(r['checked'] or '')}</td></tr>"
+            f"<td>{html.escape(r['owner'])}</td><td class='{_status_class(r['status'])}'>{html.escape(STATUS_LABEL.get(r['status'], r['status']))}</td>"
+            f"<td>v{r['version']}, checked {html.escape(r['checked'] or '')}</td></tr>"
             for r in rows
         )
         body = (
@@ -155,7 +170,7 @@ def create_app(settings: Settings | None = None, embedder=None, generator=None, 
             "<div class='table-wrap'><table><thead><tr><th>ID</th><th>Source</th><th>Owner</th><th>Status</th><th>Version</th></tr></thead>"
             f"<tbody>{items}</tbody></table></div><p><a href='/import-record'>See the import record</a></p>"
         )
-        return _page("Sources", body, settings.commit)
+        return _page("Sources", body, settings.commit, "/sources")
 
     @app.get("/sources/{source_id}", response_class=HTMLResponse)
     def source_detail(source_id: str) -> str:
@@ -176,36 +191,36 @@ def create_app(settings: Settings | None = None, embedder=None, generator=None, 
             f"<dt>Source ID</dt><dd><code>{e(src['id'])}</code> (version {src['version']})</dd>",
             f"<dt>Original</dt><dd><a href='{e(src['original_url'])}'>{e(src['original_url'])}</a></dd>",
             f"<dt>Owner</dt><dd>{e(src['owner'])}</dd><dt>Permission</dt><dd>{e(src['permission'])}</dd>",
-            f"<dt>Verification</dt><dd>{e(STATUS_LABEL.get(src['status'], src['status']))}</dd>",
+            f"<dt>Verification</dt><dd class='{_status_class(src['status'])}'>{e(STATUS_LABEL.get(src['status'], src['status']))}</dd>",
             f"<dt>Published / checked</dt><dd>{e(src['published'] or '?')} / {e(src['checked'] or '?')}</dd>",
             f"<dt>Imported</dt><dd>{e(src['imported_at'])}</dd></dl>",
             "<h2>Stored text chunks</h2>",
         ]
         for c in chunks:
             parts.append(
-                f"<section class='chunk' id='{e(c['id'].split('#')[1])}'><h3><code>{e(c['id'])}</code> · {e(c['heading'])}</h3>"
+                f"<section class='chunk' id='{e(c['id'].split('#')[1])}'><h3>{e(c['heading'].split(' > ')[-1])}</h3><p class='small'><code>{e(c['id'])}</code></p>"
                 f"<p>{e(c['text'])}</p><p class='small'>Embedding: {e(c['embed_model'] or 'none')}</p></section>"
             )
         if tournaments or placements or decks or bosses:
             parts.append("<h2>Structured records</h2>")
         for t in tournaments:
-            parts.append(f"<p id='tournament-{slug(t['id'])}'><strong>{e(t['name'])}</strong>: {e(t['date_start'] or '?')} to {e(t['date_end'] or '?')}"
-                         f"{' · ' + str(t['participants']) + ' participants' if t['participants'] else ''}{' · ' + e(t['date_note']) if t['date_note'] else ''}</p>")
+            parts.append(f"<p class='rec' id='tournament-{slug(t['id'])}'><strong>{e(t['name'])}</strong>: {e(t['date_start'] or '?')} to {e(t['date_end'] or '?')}"
+                         f"{', ' + str(t['participants']) + ' participants' if t['participants'] else ''}.{' ' + e(t['date_note']) if t['date_note'] else ''}</p>")
         for p in placements:
-            elements = ", ".join(f"{k} {v}" for k, v in json.loads(p["elements"] or "{}").items())
-            parts.append(f"<p id='placement-{slug(p['id'])}'><strong>{e(p['placement'])}</strong>: {e(p['archetype'] or 'archetype not labeled')}"
-                         f"{' · elements ' + e(elements) if elements else ''}{' · ' + e(p['note']) if p['note'] else ''}</p>")
+            parts.append(f"<p class='rec' id='placement-{slug(p['id'])}'><span class='place'>{e(p['placement'])}</span> "
+                         f"<strong>{e(p['archetype'] or 'Archetype not labeled')}</strong> {_pips(p['elements'])}"
+                         f"{'<br><span class=small>' + e(p['note']) + '</span>' if p['note'] else ''}</p>")
         for d in decks:
             rows = "".join(f"<tr><td>{e(c['section'])}</td><td>{e(c['card_name'])}</td><td>{e(c['set_code'] or '')}</td><td>{c['qty']}</td></tr>" for c in cards if c["deck_id"] == d["id"])
-            parts.append(f"<section id='deck-{slug(d['id'])}'><h3>Decklist: {e(d['placement'])} place ({'complete' if d['complete'] else 'partial'})</h3>"
+            parts.append(f"<section class='rec' id='deck-{slug(d['id'])}'><h3>Decklist: {e(d['placement'])} place ({'complete' if d['complete'] else 'partial'})</h3>"
                          f"<p><a href='{e(d['original_url'] or '')}'>Original decklist</a></p><div class='table-wrap'><table><thead><tr><th>Section</th><th>Card</th><th>Set</th><th>Qty</th></tr></thead><tbody>{rows}</tbody></table></div></section>")
         for boss in sorted({b["boss"] for b in bosses}):
             users = sorted(b["archetype"] for b in bosses if b["boss"] == boss)
-            parts.append(f"<p id='boss-{slug(boss)}'><strong>{e(boss)}</strong> is played by: {e(', '.join(users))}</p>")
+            parts.append(f"<p class='rec' id='boss-{slug(boss)}'><strong>{e(boss)}</strong> is played by: {e(', '.join(users))}</p>")
         for archetype in sorted({b["archetype"] for b in bosses}):
             plays = sorted(b["boss"] for b in bosses if b["archetype"] == archetype)
-            parts.append(f"<p id='archetype-{slug(archetype)}'><strong>{e(archetype)}</strong> plays: {e(', '.join(plays))}</p>")
-        return _page(src["title"], "".join(parts), settings.commit)
+            parts.append(f"<p class='rec' id='archetype-{slug(archetype)}'><strong>{e(archetype)}</strong> plays: {e(', '.join(plays))}</p>")
+        return _page(src["title"], "".join(parts), settings.commit, "/sources")
 
     @app.get("/import-record", response_class=HTMLResponse)
     def import_record() -> str:
@@ -230,14 +245,14 @@ def create_app(settings: Settings | None = None, embedder=None, generator=None, 
             f"<tbody>{''.join(rows)}</tbody></table></div>"
         )
         details = "".join(
-            f"<details id='run-{r['id']}'{' open' if i == 0 else ''}><summary>Run {r['id']} full report</summary>"
+            f"<details class='run' id='run-{r['id']}'{' open' if i == 0 else ''}><summary>Run {r['id']} full report</summary>"
             f"<pre>{html.escape(json.dumps(json.loads(r['report']), indent=2))}</pre></details>"
             for i, r in enumerate(runs)
         )
         intro = ("<h1>Import record</h1><p>Every import run stored in this app's database, newest first. The import runs each time "
                  "the app starts, so this list also shows that the database survives restarts and updates. A repeat import with no "
                  "data changes should show 0 new, 0 changed and 0 embedded.</p>")
-        return _page("Import record", intro + table + "<h2>Full reports</h2>" + details, settings.commit)
+        return _page("Import record", intro + table + "<h2>Full reports</h2>" + details, settings.commit, "/import-record")
 
     @app.post("/admin/import")
     def admin_import(authorization: str | None = Header(default=None)) -> dict:
@@ -248,39 +263,87 @@ def create_app(settings: Settings | None = None, embedder=None, generator=None, 
     return app
 
 
-def _page(title: str, body: str, commit: str) -> str:
+GEM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 23 12 12 23 1 12Z" fill="#efb34b"/><path d="M12 6 18 12 12 18 6 12Z" fill="#16122f"/></svg>'
+
+
+def _page(title: str, body: str, commit: str, current: str = "") -> str:
+    def nav(href: str, label: str) -> str:
+        cur = ' aria-current="page"' if href == current else ""
+        return f'<a href="{href}"{cur}>{label}</a>'
+
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} · Elestrals Meta Assistant</title>
-<style>{CSS}</style></head>
+<meta name="theme-color" content="#16122f">
+<link rel="preload" href="/static/fonts/Tektur-Medium.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="https://xenoshin.com/favicon.svg" type="image/svg+xml"></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header><nav aria-label="Main"><a class="brand" href="/">Elestrals Meta Assistant</a>
-<a href="/">Ask</a><a href="/sources">Sources</a><a href="/import-record">Import record</a><a href="https://xenoshin.com/projects/elestrals-rag.html">About this project</a></nav></header>
-<main id="main">{body}</main>
-<footer><p class="small">{FAN_NOTICE}</p>
-<p class="small">Built by Peter Balasis for NJIT IS373 · source <a href="https://github.com/pb392/xenoshin-site">pb392/xenoshin-site</a> · running commit <code>{html.escape(commit[:12])}</code></p></footer>
+<header><div class="wrap"><nav aria-label="Main"><a class="brand" href="/">{GEM}Elestrals Meta Assistant</a>
+{nav("/", "Ask")}{nav("/sources", "Sources")}{nav("/import-record", "Import record")}<a href="https://xenoshin.com/projects/elestrals-rag.html">About this project</a></nav></div></header>
+<main id="main" class="wrap">{body}</main>
+<footer><div class="wrap"><p class="small">{FAN_NOTICE}</p>
+<p class="small">Built by Peter Balasis (<a href="https://xenoshin.com">xenoshin.com</a>) for NJIT IS373. Source code: <a href="https://github.com/pb392/xenoshin-site">pb392/xenoshin-site</a>. Running commit <code>{html.escape(commit[:12])}</code>.</p></div></footer>
 </body></html>"""
 
 
 def _ask_form(q: str) -> str:
-    return f"""<h1>Ask about the Elestrals meta</h1>
-<form method="get" action="/" class="ask"><label for="q">Your question</label>
-<div class="row"><input id="q" name="q" type="text" maxlength="300" required value="{html.escape(q)}" placeholder="e.g. Who won the last tournament?">
-<button type="submit">Ask</button></div></form>"""
+    return f"""<section class="ask-hero"><h1>Ask about the Elestrals meta</h1>
+<p class="lead">Answers come only from imported tournament results, decklists and notes, and every answer links to the passage it used. If the sources don't cover a question, it says so.</p>
+<form method="get" action="/" class="askbar"><label for="q">Your question</label>
+<div class="row"><input id="q" name="q" type="text" maxlength="300" required value="{html.escape(q)}" placeholder="Who won the last tournament?">
+<button type="submit">Ask</button></div></form></section>"""
 
 
 def _examples() -> str:
-    links = "".join(f'<li><a href="/?q={quote(x)}">{html.escape(x)}</a></li>' for x in EXAMPLES)
-    return f'<details class="examples"><summary>Example questions</summary><ul>{links}</ul></details>'
+    def chips(items: list[str]) -> str:
+        return "".join(f'<li><a href="/?q={quote(x)}">{html.escape(x)}</a></li>' for x in items)
+
+    return (
+        '<section class="examples" aria-label="Example questions">'
+        f'<div><h2>Try a question the sources answer</h2><ul class="chips">{chips(EXAMPLES)}</ul></div>'
+        f'<div><h2>Or one they can\'t, to see it say so</h2><ul class="chips outside">{chips(OUTSIDE_EXAMPLES)}</ul></div></section>'
+    )
 
 
-def _intro() -> str:
-    return """<section class="card"><h2>How it works</h2><ol>
-<li>Your question is matched against the imported sources with keyword search and meaning-based (vector) search.</li>
-<li>Exact facts such as card counts and which decks use a boss come from database lookups.</li>
-<li>An AI model (Google Gemini) writes a short answer using only that evidence, with links to every source it used.</li>
-<li>If the sources don't cover your question, it says so instead of guessing.</li></ol>
-<p>The data is small on purpose: four sources, including the official 2026 Worlds results, one Premier's top 8 with the winning decklist, and the author's own meta notes. <a href="/sources">See every source</a>.</p></section>"""
+def _intro(conn) -> str:
+    n_sources = conn.execute("SELECT COUNT(*) FROM sources").fetchone()[0]
+    n_events = conn.execute("SELECT COUNT(*) FROM tournaments").fetchone()[0]
+    n_decks = conn.execute("SELECT COUNT(*) FROM decks").fetchone()[0]
+    latest = latest_tournament(conn)
+    latest_txt = f"{html.escape(latest['name'])} ({html.escape(latest['date_end'] or latest['date_start'] or '')})" if latest else "none yet"
+    return f"""<section aria-labelledby="how"><h2 id="how">How an answer is made</h2>
+<ol class="steps">
+<li><span class="n" aria-hidden="true">1</span><h3>Search</h3><p>Your question is matched against the imported text by keywords and by meaning.</p></li>
+<li><span class="n" aria-hidden="true">2</span><h3>Look up</h3><p>Exact facts, like card counts and which decks play a boss, come from database tables.</p></li>
+<li><span class="n" aria-hidden="true">3</span><h3>Write</h3><p>Google Gemini writes a short answer using only that evidence.</p></li>
+<li><span class="n" aria-hidden="true">4</span><h3>Check</h3><p>Citations that don't match the evidence are removed. An answer with none left is withheld.</p></li>
+</ol>
+<ul class="facts">
+<li><b>{n_sources}</b>sources, each with an owner and permission</li>
+<li><b>{n_events}</b>events with results</li>
+<li><b>{n_decks}</b>complete winning decklists</li>
+</ul>
+<p class="small">Latest imported event: {latest_txt}. <a href="/sources">See every source</a>.</p></section>"""
+
+
+def _excerpt(text: str, limit: int = 320) -> str:
+    text = " ".join(text.split())
+    return text if len(text) <= limit else text[: limit].rsplit(" ", 1)[0] + "…"
+
+
+def _status_class(status: str) -> str:
+    return {"externally_verified": "verified", "author_knowledge": "author"}.get(status, "")
+
+
+def _pips(elements_json: str | None) -> str:
+    items = json.loads(elements_json or "{}")
+    if not items:
+        return ""
+    pips = "".join(
+        f'<span class="pip {k.lower() if k.lower() in ELEMENTS else ""}">{html.escape(k)} {int(v)}</span>' for k, v in items.items()
+    )
+    return f'<span class="pips">{pips}</span>'
 
 
 def _cite_link(evidence_id: str) -> str:
@@ -288,11 +351,27 @@ def _cite_link(evidence_id: str) -> str:
     return f"/sources/{quote(source_id)}#{quote(anchor)}"
 
 
-def _render_answer(r: AnswerResult) -> str:
+def _render_answer(r: AnswerResult, question: str = "") -> str:
     e = html.escape
-    text = e(r.answer)
-    for cid in r.citations:
-        text = text.replace(e(cid), f'<a href="{_cite_link(cid)}">{e(cid)}</a>')
+    numbers = {cid: i for i, cid in enumerate(r.citations, 1)}
+    by_id = {ev.id: ev for ev in r.evidence}
+
+    def cite_group(m: "re.Match[str]") -> str:
+        ids = [x.strip() for x in re.split(r"[;,]", html.unescape(m.group(1)))]
+        if not ids or any(x not in numbers for x in ids):
+            return m.group(0)
+        return "".join(
+            f'<a class="cite" href="{_cite_link(x)}" aria-label="Source {numbers[x]}: {e(x)}">{numbers[x]}</a>' for x in ids
+        )
+
+    text = re.sub(r"\[([^\[\]]+)\]", cite_group, e(r.answer))
+    used = "".join(
+        f"<li><a href='{_cite_link(cid)}'>{e(cid)}</a> <span class='{_status_class(by_id[cid].status) if cid in by_id else ''}'>"
+        f"{e(by_id[cid].status_label) if cid in by_id else ''}</span>"
+        f"{'<blockquote>' + e(_excerpt(by_id[cid].text)) + '</blockquote>' if cid in by_id else ''}</li>"
+        for cid in r.citations
+    )
+    used_html = f"<h3>Passages used</h3><ol class='used'>{used}</ol>" if used else ""
     status_note = {
         "answered": "Answer checked: every citation matches retrieved evidence.",
         "insufficient": "The model reported that the evidence does not answer this question.",
@@ -314,28 +393,10 @@ def _render_answer(r: AnswerResult) -> str:
         f"<p class='small'>The full prompt sent to the model:</p><pre>{e(r.prompt) if r.prompt else '(no model call)'}</pre></details>"
     )
     return (
-        f"<section class='card answer' aria-live='polite'><h2>Answer</h2><p class='answer-text'>{text}</p>"
-        f"<p class='status status-{e(r.status)}'>{e(status_note)}</p>"
-        f"<p class='small'>{e(r.coverage)}</p>"
-        f"{'<ul class=small>' + warnings + '</ul>' if warnings else ''}</section>{trace}"
+        f"<section class='answer' aria-live='polite'><div class='answer-head'><h2>Answer</h2>"
+        f"<p class='status status-{e(r.status)}'>{e(status_note)}</p></div>"
+        f"{'<p class=question>You asked: ' + e(question) + '</p>' if question else ''}"
+        f"<p class='answer-text'>{text}</p>{used_html}"
+        f"{'<ul class=small>' + warnings + '</ul>' if warnings else ''}"
+        f"<p class='small coverage'>{e(r.coverage)}</p></section>{trace}"
     )
-
-
-CSS = """
-:root{--bg:#0f1020;--panel:#1a1b33;--text:#ecebf7;--muted:#b8b6d6;--accent:#ffb347;--link:#8fd3ff;--ok:#7ee0a1;--warn:#ffcf70}
-*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
-a{color:var(--link)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#000;padding:8px;z-index:2}
-header{background:#14152b;border-bottom:1px solid #2c2d52}nav{max-width:960px;margin:auto;display:flex;flex-wrap:wrap;gap:16px;padding:12px 16px;align-items:center}
-nav .brand{font-weight:700;color:var(--accent);margin-right:auto;text-decoration:none}main{max-width:960px;margin:auto;padding:16px}
-footer{max-width:960px;margin:auto;padding:16px;border-top:1px solid #2c2d52}.small{font-size:.85rem;color:var(--muted)}
-h1{font-size:1.7rem;margin:.6em 0}.card{background:var(--panel);border-radius:10px;padding:16px;margin:16px 0}
-.ask label{display:block;font-weight:600;margin-bottom:4px}.row{display:flex;gap:8px}.row input{flex:1;min-width:0;padding:10px;border-radius:8px;border:1px solid #444;background:#0b0c18;color:var(--text);font-size:1rem}
-button{padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:#1a1200;font-weight:700;font-size:1rem;cursor:pointer}
-.answer-text{font-size:1.1rem}.status{font-weight:600}.status-answered{color:var(--ok)}.status-withheld,.status-error,.status-insufficient,.status-no_sources{color:var(--warn)}
-.notice{background:#3a2a10;padding:10px;border-radius:8px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{border:1px solid #333559;padding:6px 8px;text-align:left;vertical-align:top}pre{white-space:pre-wrap;background:#0b0c18;padding:12px;border-radius:8px;font-size:.8rem;overflow-x:auto}
-code{font-size:.85em}.chunk{border-left:3px solid var(--accent);padding-left:12px;margin:12px 0}.chunk:target,section:target,p:target{background:#2a2b10}
-dl.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px}dd{min-width:0;margin:0}a,code,td,dd{overflow-wrap:anywhere}@media(max-width:600px){dl.meta{grid-template-columns:1fr}dl.meta dd{margin-bottom:8px}}dl.meta dt{font-weight:600}.examples,.trace{margin:12px 0}
-"""
-

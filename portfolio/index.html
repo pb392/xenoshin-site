@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Peter Balasis · Game services &amp; tools engineering</title>
-  <meta name="description" content="Peter Balasis, student building the services, data tools and release pipelines behind games.">
+  <title>Peter Balasis · Tools and systems for games</title>
+  <meta name="description" content="Peter Balasis, NJIT student aiming for a game tools programmer internship. Projects with working code and the checks behind them.">
+  <meta name="theme-color" content="#16122f">
+  <link rel="preload" href="/fonts/Tektur-Medium.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site">
     <div class="wrap">
       <nav aria-label="Main">
-        <a class="name" href="/">Peter Balasis</a>
-        <a href="/" aria-current="page">Home</a>
-        <a href="/#projects">Projects</a>
+        <a class="name" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 23 12 12 23 1 12Z" fill="#efb34b"/><path d="M12 6 18 12 12 18 6 12Z" fill="#16122f"/></svg>Peter Balasis</a>
+        <a href="/" aria-current="page">Work</a>
         <a href="/about.html">About</a>
         <a href="https://github.com/pb392">GitHub</a>
       </nav>
@@ -23,69 +25,94 @@
 
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="intro">
-      <p class="eyebrow">Student · aiming for game services &amp; tools engineering</p>
-      <h1 id="intro">I build and test the systems behind games.</h1>
-      <p class="lead">Services, data tools and release pipelines that game teams depend on. Every project below links to working code and to the checks that back it up.</p>
-      <a class="cta" href="/projects/elestrals-rag.html">See my newest project</a>
-      <a class="cta secondary" href="/about.html">About me</a>
-    </section>
-
-    <section id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
-      <div class="grid">
-        <article class="card">
-          <span class="badge live">Live · checked release</span>
-          <h3>Elestrals Meta Assistant</h3>
-          <p>A question-answering app for the Elestrals card game. It searches tournament results, winning decklists and meta notes, then answers with links to every source it used. 17 of 17 test questions passed on the live site, including ones it should refuse.</p>
-          <div class="links">
-            <a href="https://rag.xenoshin.com">Open the app</a>
-            <a href="/projects/elestrals-rag.html">Case study</a>
-            <a href="https://github.com/pb392/xenoshin-site">Code</a>
+      <div>
+        <p class="kicker">NJIT student, aiming for a game tools programmer internship</p>
+        <div class="hero-text">
+          <h1 id="intro">I build the tools and systems behind games.</h1>
+          <div>
+            <p class="lead">Data tools, services and release pipelines that game teams rely on. Each card below is a project, and each links to working code and the checks that prove it works.</p>
+            <div class="actions">
+              <a class="btn" href="/projects/elestrals-rag.html">See my newest project</a>
+              <a class="btn ghost" href="mailto:peterbalasis8@gmail.com">Email me</a>
+            </div>
           </div>
-        </article>
+        </div>
+      </div>
 
-        <article class="card">
-          <span class="badge done">Completed · Oct 2026</span>
-          <h3>Tested release pipeline</h3>
-          <p>Every change ran unit, integration and browser tests before a Docker image was published; QA updated first, then production after review.</p>
-          <div class="links">
-            <a href="/projects/ci-cd.html">Case study</a>
-            <a href="https://github.com/pb392/is373_ci_cd">Code &amp; evidence</a>
-          </div>
-        </article>
+      <div class="hand" id="work" aria-label="Projects">
+        <a class="tcard" href="/projects/elestrals-rag.html" style="--el1:#a880e3;--el2:#2f5f9e">
+          <span class="tcard-top"><span class="tcard-name">Elestrals Meta Assistant</span><span class="gem live">Live</span></span>
+          <span class="tcard-art" aria-hidden="true">
+            <svg viewBox="0 0 160 100"><g stroke="#efe8d8" stroke-opacity=".55" stroke-width="1.2" fill="none"><path d="M22 70 52 34 84 52 116 24 140 60"/><path d="M52 34 70 82 84 52"/><circle cx="96" cy="62" r="20" stroke="#efb34b" stroke-opacity=".9" stroke-width="3"/><path d="M110 76 126 92" stroke="#efb34b" stroke-opacity=".9" stroke-width="5" stroke-linecap="round"/></g><g fill="#fff6e4"><circle cx="22" cy="70" r="3"/><circle cx="52" cy="34" r="3.5"/><circle cx="84" cy="52" r="3"/><circle cx="116" cy="24" r="3.5"/><circle cx="140" cy="60" r="2.5"/><circle cx="70" cy="82" r="2.5"/></g></svg>
+          </span>
+          <span class="tcard-type">Python, SQLite, Gemini</span>
+          <span class="tcard-text">Answers questions about a card game's tournament meta, citing the exact result or decklist behind every answer.</span>
+          <span class="tcard-stats"><span><b>17/17</b> live checks</span><span><b>v1.0</b></span></span>
+        </a>
 
-        <article class="card">
-          <span class="badge progress">In progress · team project</span>
-          <h3>Group content system</h3>
-          <p>A shared content workflow built with my IS373 team. My own contribution will be named here once it is built and reviewed.</p>
-          <div class="links">
-            <a href="/projects/group.html">Status</a>
-          </div>
-        </article>
+        <a class="tcard" href="/projects/ci-cd.html" style="--el1:#e9d24f;--el2:#8a5a1c">
+          <span class="tcard-top"><span class="tcard-name">Tested release pipeline</span><span class="gem done">Done</span></span>
+          <span class="tcard-art" aria-hidden="true">
+            <svg viewBox="0 0 160 100"><g fill="none" stroke="#fff6e4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="36" width="30" height="28" rx="6"/><rect x="65" y="36" width="30" height="28" rx="6"/><path d="M44 50h21M95 50h18"/><path d="M107 44l7 6-7 6"/><circle cx="134" cy="50" r="15" stroke="#16122f" fill="#fff6e4"/><path d="M127 50l5 5 9-10" stroke="#16122f"/></g></svg>
+          </span>
+          <span class="tcard-type">GitHub Actions, Docker</span>
+          <span class="tcard-text">Nothing reached users until unit, integration and browser tests passed; QA updated before production.</span>
+          <span class="tcard-stats"><span><b>2</b> environments</span><span><b>Oct</b></span></span>
+        </a>
 
-        <article class="card">
-          <span class="badge planned">Planned</span>
-          <h3>C++ game tool</h3>
-          <p>A small command-line tool in C++ with tests, aimed at the C++ skills game studios ask for. Not started yet.</p>
-          <div class="links">
-            <a href="/about.html#next">Why it's next</a>
-          </div>
-        </article>
+        <a class="tcard" href="/projects/group.html" style="--el1:#7fbf5e;--el2:#2b6b5c">
+          <span class="tcard-top"><span class="tcard-name">MarketForge AI</span><span class="gem progress">Team</span></span>
+          <span class="tcard-art" aria-hidden="true">
+            <svg viewBox="0 0 160 100"><g fill="none" stroke="#fff6e4" stroke-width="2.5"><circle cx="64" cy="44" r="22"/><circle cx="96" cy="44" r="22"/><circle cx="80" cy="68" r="22" stroke="#efb34b"/></g></svg>
+          </span>
+          <span class="tcard-type">Team project, IS373</span>
+          <span class="tcard-text">A team project for IS373. The case study will name the part I built.</span>
+          <span class="tcard-stats"><span>Case study in progress</span></span>
+        </a>
+
+        <a class="tcard back" href="/about.html#next">
+          <svg class="back-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 61 32 32 61 3 32Z" fill="none" stroke="#efb34b" stroke-width="2.5"/><path d="M32 15 49 32 32 49 15 32Z" fill="#efb34b" fill-opacity=".85"/></svg>
+          <span class="tcard-name">Next: a C++ game tool</span>
+          <span class="tcard-text">Not started. Every studio posting I studied asks for C++.</span>
+        </a>
       </div>
     </section>
 
-    <section aria-labelledby="why-title">
+    <section aria-labelledby="aim-title">
+      <h2 id="aim-title">What I'm aiming for, and the proof</h2>
+      <div class="aim">
+        <div>
+          <p class="label">Target role</p>
+          <p class="big">Tools programmer intern at a game studio</p>
+          <p>Like Epic Games' Unreal Engine tools internship: building the tools other developers use every day. I studied three studio postings to choose this; the research is in my <a href="https://github.com/pb392/is373-individual-record#1-individual-portfolio--career-research">project record</a>.</p>
+        </div>
+        <div>
+          <p class="label">Strongest skill I can prove today</p>
+          <p class="big">Building data tools people can check</p>
+          <ul class="proof">
+            <li><a href="https://rag.xenoshin.com">Try the Elestrals Meta Assistant</a><span>Every answer links to the passage it came from.</span></li>
+            <li><a href="https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/README.md">Every live test run, including the failures</a><span>17 of 17 questions on the release run.</span></li>
+            <li><a href="https://github.com/pb392/xenoshin-site/tree/main/rag">The code</a><span>Python, SQLite search, tests that run before every deploy.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why-title" class="prose">
       <h2 id="why-title">Why the site looks like this</h2>
-      <div class="note">
-        <p><strong>Research finding:</strong> the three game-studio postings I studied (2K, and two Epic Games internships) all ask for C++, and Epic's tools internship turned out to be C++ engine work. So this site leads with what I can already prove (tested services and release pipelines, each with linked evidence) and lists a C++ tool as the next project instead of claiming skills I can't show yet.</p>
-        <p>I put projects first because someone reviewing many applicants should reach real work in one click. That's my hypothesis about reviewers, not something I've measured.</p>
-      </div>
+      <p>The three studio postings I studied (2K and two Epic Games internships) all ask for C++, and Epic's tools internship turned out to be C++ engine work. So this site leads with what I can already prove, tested tools and release pipelines with linked evidence, and shows the C++ tool face down as my next card instead of claiming a skill I can't show yet.</p>
     </section>
   </main>
 
   <footer class="site">
     <div class="wrap">
-      <p>Peter Balasis · NJIT · <a href="https://github.com/pb392">GitHub</a> · <a href="https://www.linkedin.com/in/peter-balasis-97398940a/">LinkedIn</a> · <a href="mailto:peterbalasis8@gmail.com">peterbalasis8@gmail.com</a> · Site source: <a href="https://github.com/pb392/xenoshin-site">pb392/xenoshin-site</a></p>
+      <p class="who">Peter Balasis, NJIT</p>
+      <ul>
+        <li><a href="mailto:peterbalasis8@gmail.com">peterbalasis8@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/peter-balasis-97398940a/">LinkedIn</a></li>
+        <li><a href="https://github.com/pb392">GitHub</a></li>
+        <li><a href="https://github.com/pb392/xenoshin-site">Site source</a></li>
+      </ul>
     </div>
   </footer>
 </body>

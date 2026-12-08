@@ -64,3 +64,10 @@ def test_sources_and_import_record_pages(client):
     assert "S1-worlds-2026" in client.get("/sources").text
     assert "Import record" in client.get("/import-record").text
     assert client.get("/sources/does-not-exist").status_code == 404
+
+
+def test_theme_assets_and_example_groups(client):
+    assert client.get("/static/app.css").status_code == 200
+    assert client.get("/static/fonts/Tektur-Medium.woff").status_code == 200
+    home = client.get("/").text
+    assert "Try a question the sources answer" in home and "Who won the December 5 Premier?" in home
