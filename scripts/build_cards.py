@@ -5,7 +5,9 @@ row at the bottom of every project page, so the two never drift apart.
 Run: python scripts/build_cards.py  (CI runs it with --check to make sure the
 pages are up to date).
 """
+import hashlib
 import html
+import re
 import sys
 from pathlib import Path
 
@@ -53,12 +55,14 @@ def block_for(page: Path) -> str:
 
 def main(check: bool) -> int:
     stale = []
-    for page in [ROOT / "index.html", *sorted((ROOT / "projects").glob("*.html"))]:
+    # Version tag from the stylesheet's content: a changed design gets a new URL, so no browser keeps the old one.
+    css_v = hashlib.sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:10]
+    for page in [*sorted(ROOT.glob("*.html")), *sorted((ROOT / "projects").glob("*.html"))]:
         text = page.read_text()
-        if START not in text:
-            continue
-        a, b = text.index(START) + len(START), text.index(END)
-        new = text[:a] + "\n      " + block_for(page) + "\n      " + text[b:]
+        new = re.sub(r'href="/styles\.css(\?v=[0-9a-f]+)?"', f'href="/styles.css?v={css_v}"', text)
+        if START in new:
+            a, b = new.index(START) + len(START), new.index(END)
+            new = new[:a] + "\n      " + block_for(page) + "\n      " + new[b:]
         if new != text:
             stale.append(page.name)
             if not check:
