@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Elestrals Meta Assistant · Peter Balasis</title>
   <meta name="theme-color" content="#16122f">
-  <link rel="preload" href="/fonts/Tektur-Medium.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/fonts/PixelifySans-Medium.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
@@ -14,8 +14,8 @@
   <header class="site">
     <div class="wrap">
       <nav aria-label="Main">
-        <a class="name" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 23 12 12 23 1 12Z" fill="#efb34b"/><path d="M12 6 18 12 12 18 6 12Z" fill="#16122f"/></svg>Peter Balasis</a>
-        <a href="/" aria-current="page">Work</a>
+        <a class="name" href="/"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M3 0h2v1h1v1h1v1h1v2H7v1H6v1H5v1H3V7H2V6H1V5H0V3h1V2h1V1h1z" fill="#efb34b"/><path d="M3 2h2v1h1v2H5v1H3V5H2V3h1z" fill="#16122f"/></svg>Peter Balasis</a>
+        <a href="/">Work</a>
         <a href="/about.html">About</a>
         <a href="https://github.com/pb392">GitHub</a>
       </nav>
@@ -29,21 +29,11 @@
         <h1>Elestrals Meta Assistant</h1>
         <p class="lead">Ask a question about the competitive Elestrals card game and get a short answer that links to the exact tournament result, decklist or note it came from.</p>
         <div class="actions">
-          <a class="btn" href="https://rag.xenoshin.com">Open the app</a>
-          <a class="btn ghost" href="https://github.com/pb392/xenoshin-site/tree/main/rag">Read the code</a>
+          <a class="btn" href="https://rag.xenoshin.com">Open app</a>
+          <a class="btn ghost" href="https://github.com/pb392/xenoshin-site/tree/main/rag">Code</a>
         </div>
       </div>
-      <div class="feature-card" aria-hidden="true">
-        <div class="tcard" style="--el1:#a880e3;--el2:#2f5f9e">
-          <span class="tcard-top"><span class="tcard-name">Elestrals Meta Assistant</span><span class="gem live">Live</span></span>
-          <span class="tcard-art" aria-hidden="true">
-            <svg viewBox="0 0 160 100"><g stroke="#efe8d8" stroke-opacity=".55" stroke-width="1.2" fill="none"><path d="M22 70 52 34 84 52 116 24 140 60"/><path d="M52 34 70 82 84 52"/><circle cx="96" cy="62" r="20" stroke="#efb34b" stroke-opacity=".9" stroke-width="3"/><path d="M110 76 126 92" stroke="#efb34b" stroke-opacity=".9" stroke-width="5" stroke-linecap="round"/></g><g fill="#fff6e4"><circle cx="22" cy="70" r="3"/><circle cx="52" cy="34" r="3.5"/><circle cx="84" cy="52" r="3"/><circle cx="116" cy="24" r="3.5"/><circle cx="140" cy="60" r="2.5"/><circle cx="70" cy="82" r="2.5"/></g></svg>
-          </span>
-          <span class="tcard-type">Python, SQLite, Gemini</span>
-          <span class="tcard-text">Answers questions about a card game's tournament meta, citing the exact result or decklist behind every answer.</span>
-          <span class="tcard-stats"><span><b>17/17</b> live checks</span><span><b>v1.0</b></span></span>
-        </div>
-      </div>
+      <figure class="shot"><img src="/art/elestrals.svg" alt=""></figure>
     </section>
 
     <div class="panel"><strong>Status (Checked Release, November 2026):</strong> hosted, with 7 sources and dated results from the live site below. Every number on this page links to the run it came from.</div>
@@ -79,11 +69,11 @@
       <table>
         <thead><tr><th>Check</th><th>Where</th><th>Result</th></tr></thead>
         <tbody>
-          <tr><td>17 evaluation questions, expected answers written before the run, including 6 that test missing evidence (an event, decklist or card text that isn't imported)</td><td>Hosted</td><td><a href="https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/2026-11-23T1959Z/results.md">17 of 17 passed (Nov 23, release v1.0.0)</a>. Earlier runs that day scored 16 of 17 three times (a refused "who won" question, a timeout, and testing during a restart), each fixed; <a href="https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/README.md">every run is kept, with what went wrong</a></td></tr>
+          <tr><td>17 evaluation questions, expected answers written before the run, including 6 that test missing evidence (an event, decklist or card text that isn't imported)</td><td>Hosted</td><td><a href="https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/2026-11-23T1959Z/results.md">17/17 passed</a> on the release run (Nov 23). Earlier runs that day scored 16 of 17 three times (a refused "who won" question, a timeout, and testing during a restart), each fixed; every run is kept with what went wrong (<a href="https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/README.md">all runs</a>)</td></tr>
           <tr><td>Data survives an update: the Nov 19 import is still listed after the Nov 23 release, and only the 10 new text passages were embedded</td><td>Hosted</td><td><a href="https://rag.xenoshin.com/import-record">Import record</a></td></tr>
-          <tr><td>Restart keeps data; repeat import is 0 new, 0 changed; backup, delete the volume, restore</td><td>CI</td><td><a href="https://github.com/pb392/xenoshin-site/actions/workflows/ci.yml">Passes on every change</a></td></tr>
-          <tr><td>Keyboard: Tab reaches every link with visible focus. Phone: no sideways scrolling at 375px</td><td>CI and hosted</td><td><a href="https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/2026-11-23T1959Z/ui.md">10 of 10 pages pass</a>. The check caught a source page that scrolled sideways on phones; fixed.</td></tr>
-          <tr><td>Every link on this portfolio opens</td><td>Hosted</td><td><a href="https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/2026-11-23T1959Z/links.md">26 links, 0 broken</a> (LinkedIn blocks automated checks; opened by hand)</td></tr>
+          <tr><td>Restart keeps data; repeat import is 0 new, 0 changed; backup, delete the volume, restore</td><td>CI</td><td><a href="https://github.com/pb392/xenoshin-site/actions/workflows/ci.yml">CI runs</a></td></tr>
+          <tr><td>Keyboard: Tab reaches every link with visible focus. Phone: no sideways scrolling at 375px</td><td>CI and hosted</td><td><a href="https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/2026-11-23T1959Z/ui.md">10/10 pages</a>. The check caught a source page that scrolled sideways on phones; fixed.</td></tr>
+          <tr><td>Every link on this portfolio opens</td><td>Hosted</td><td><a href="https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/2026-11-23T1959Z/links.md">26/26 links</a> (LinkedIn blocks automated checks; opened by hand)</td></tr>
           <tr><td>Admin import refuses requests without the token</td><td>CI and hosted</td><td>401 as expected</td></tr>
           <tr><td>Logic tests (import, search, citation checks) with test-only fake embeddings</td><td>Local and CI</td><td>19 passed. These don't measure Gemini's quality; the hosted questions do.</td></tr>
         </tbody>
@@ -92,12 +82,13 @@
 
     <h2>Evidence</h2>
     <ul class="evidence">
-      <li><a href="https://rag.xenoshin.com">Live app</a>: ask a question, then open "How this answer was found" to see the full trace.</li>
-      <li><a href="https://rag.xenoshin.com/sources">Source list</a> and <a href="https://rag.xenoshin.com/import-record">import record</a></li>
-      <li><a href="https://github.com/pb392/xenoshin-site/tree/main/rag/eval/hosted">All hosted check results</a>, dated</li>
-      <li><a href="https://github.com/pb392/xenoshin-site/blob/main/docs/operations.md">Operations guide</a>: setup, backup and restore, rollback, key changes</li>
-      <li><a href="https://github.com/pb392/xenoshin-site/actions">Automated tests (GitHub Actions)</a>, which must pass before the server updates</li>
-      <li><a href="https://github.com/pb392/is373-individual-record#2-individual-rag-app--technical-research">Research and planning record</a></li>
+      <li><a class="btn ghost" href="https://rag.xenoshin.com">Live app</a></li>
+      <li><a class="btn ghost" href="https://rag.xenoshin.com/sources">Sources</a></li>
+      <li><a class="btn ghost" href="https://rag.xenoshin.com/import-record">Import record</a></li>
+      <li><a class="btn ghost" href="https://github.com/pb392/xenoshin-site/tree/main/rag/eval/hosted">Test results</a></li>
+      <li><a class="btn ghost" href="https://github.com/pb392/xenoshin-site/blob/main/docs/operations.md">Operations guide</a></li>
+      <li><a class="btn ghost" href="https://github.com/pb392/xenoshin-site/actions">CI runs</a></li>
+      <li><a class="btn ghost" href="https://github.com/pb392/is373-individual-record#2-individual-rag-app--technical-research">IS373 record</a></li>
     </ul>
 
     <h2>Limits</h2>
@@ -121,10 +112,10 @@
     <div class="wrap">
       <p class="who">Peter Balasis, NJIT</p>
       <ul>
-        <li><a href="mailto:peterbalasis8@gmail.com">peterbalasis8@gmail.com</a></li>
+        <li><a href="mailto:peterbalasis8@gmail.com">Email</a></li>
         <li><a href="https://www.linkedin.com/in/peter-balasis-97398940a/">LinkedIn</a></li>
         <li><a href="https://github.com/pb392">GitHub</a></li>
-        <li><a href="https://github.com/pb392/xenoshin-site">Site source</a></li>
+        <li><a href="https://github.com/pb392/xenoshin-site">Site code</a></li>
       </ul>
     </div>
   </footer>
