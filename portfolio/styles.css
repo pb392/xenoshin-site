@@ -93,15 +93,16 @@ code { font-size: .92em; background: rgba(255,255,255,.06); padding: .08em .35em
 /* ---------- the hand of project cards ---------- */
 .hand { display: flex; justify-content: center; align-items: flex-end; padding: 56px 0 8px 22px; min-height: 380px; }
 .hand .tcard { margin-left: -22px; transform-origin: 50% 115%; transform: rotate(var(--r, 0deg)) translateY(var(--y, 0)); }
-.hand .tcard:nth-child(1) { --r: -9deg; --y: 26px; }
-.hand .tcard:nth-child(2) { --r: -3deg; --y: 4px; }
-.hand .tcard:nth-child(3) { --r: 3deg; --y: 4px; }
-.hand .tcard:nth-child(4) { --r: 9deg; --y: 26px; }
+.hand .tcard:nth-child(1) { --r: -10deg; --y: 34px; }
+.hand .tcard:nth-child(2) { --r: -5deg; --y: 10px; }
+.hand .tcard:nth-child(3) { --r: 0deg; --y: 0px; }
+.hand .tcard:nth-child(4) { --r: 5deg; --y: 10px; }
+.hand .tcard:nth-child(5) { --r: 10deg; --y: 34px; }
 .hand .tcard:hover, .hand .tcard:focus-visible { transform: translateY(-22px) rotate(0deg) scale(1.04); z-index: 5; }
 
 .tcard {
   --el1: var(--lunar); --el2: var(--water);
-  position: relative; flex: 0 0 auto; width: 236px; aspect-ratio: 63 / 88;
+  position: relative; flex: 0 0 auto; width: 228px; aspect-ratio: 63 / 88;
   display: flex; flex-direction: column; gap: 7px; padding: 10px;
   border-radius: 14px; text-decoration: none; color: var(--vellum);
   background:
@@ -195,7 +196,8 @@ footer.site .who { margin-right: auto; color: var(--vellum); }
 @media (max-width: 1060px) {
   .hero.single { grid-template-columns: 1fr; padding-top: 24px; }
   .hero-text { grid-template-columns: 1fr; }
-  .hand .tcard { width: 200px; }
+  .hand .tcard { width: 172px; }
+  .hand .tcard .tcard-text { font-size: .78rem; }
 }
 @media (max-width: 760px) {
   header.site nav { gap: 6px 18px; padding: 16px 0; }

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Stellar Unity game · Peter Balasis</title>
+  <meta name="theme-color" content="#16122f">
+  <link rel="preload" href="/fonts/Tektur-Medium.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <nav aria-label="Main">
+        <a class="name" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 23 12 12 23 1 12Z" fill="#efb34b"/><path d="M12 6 18 12 12 18 6 12Z" fill="#16122f"/></svg>Peter Balasis</a>
+        <a href="/" aria-current="page">Work</a>
+        <a href="/about.html">About</a>
+        <a href="https://github.com/pb392">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero single">
+      <div>
+        <p class="gem progress">Team project, fall 2026</p>
+        <h1>Team Stellar Unity game</h1>
+        <p class="lead">A semester-long game built in Unity by seven students: four programmers from IT286 and three artists from AD463. It's set in a hotel, where the player works through a chain of tasks and locked-room puzzles. I built a large share of the gameplay systems.</p>
+        <div class="actions">
+          <a class="btn" href="#my-part">What I built</a>
+        </div>
+      </div>
+      <div class="feature-card" aria-hidden="true">
+        <div class="tcard" style="--el1:#f6c86e;--el2:#5b3fa0">
+          <span class="tcard-top"><span class="tcard-name">Team Stellar game</span><span class="gem progress">Team</span></span>
+          <span class="tcard-art" aria-hidden="true">
+            <svg viewBox="0 0 160 100"><g fill="none" stroke="#fff6e4" stroke-width="2.5" stroke-linejoin="round"><rect x="58" y="40" width="44" height="40" rx="6"/><path d="M68 40V30a12 12 0 0 1 24 0v10"/><circle cx="80" cy="57" r="5" fill="#efb34b" stroke="none"/><path d="M80 62v8" stroke="#efb34b" stroke-width="3" stroke-linecap="round"/></g><g fill="#fff6e4"><circle cx="24" cy="22" r="1.6"/><circle cx="132" cy="18" r="2.2"/><circle cx="140" cy="70" r="1.4"/><circle cx="30" cy="76" r="1.8"/><path d="M122 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#efb34b"/></g></svg>
+          </span>
+          <span class="tcard-type">Unity, C#, team of seven</span>
+          <span class="tcard-text">I built the puzzles, dialogue and objective systems for a puzzle game set in a hotel.</span>
+          <span class="tcard-stats"><span><b>44</b> commits</span><span><b>C#</b></span></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="prose">
+    <h2 id="my-part">What I built</h2>
+    <p>From October 19 to November 25 I made 44 commits to the main branch, working on my own branch and merging the team's alpha, beta and final branches into it as they moved.</p>
+    <table>
+      <thead><tr><th>System</th><th>What I did</th><th>Commits</th></tr></thead>
+      <tbody>
+        <tr><td>Objectives and task board</td><td>Turned the game's objectives and tasks into a single database stored as a Unity asset, so they survive scene changes. Each task unlocks and completes through story flags, like checking reception before searching the luggage for the room key. The in-game task board reads from it.</td><td><code>1bbc08b</code></td></tr>
+        <tr><td>Puzzles</td><td>Wrote the padlock and combo lock puzzles, started the safe puzzle, built the second puzzle, turned the combo lock into a reusable prefab, and finished the puzzles for the beta.</td><td><code>ec214ce</code>, <code>a011202</code>, <code>c59dcb7</code>, <code>03bc2b1</code>, <code>ccdf2a9</code></td></tr>
+        <tr><td>Dialogue</td><td>Wrote the opening dialogue, connected dialogue to story objects, and moved speaker colours into a shared palette so they stay consistent in every scene.</td><td><code>859d7bd</code>, <code>67d8bba</code>, <code>1bbc08b</code></td></tr>
+        <tr><td>Tutorial and level flow</td><td>Built the basic tutorial, then laid out the new first tutorial, plus interactables, stairs and a flag-controlled gate.</td><td><code>4aefebf</code>, <code>078cafc</code>, <code>a11615f</code>, <code>851558b</code></td></tr>
+        <tr><td>Inventory and fixes</td><td>Fixed inventory issues, removed duplicated code and prefabs, resolved conflicts between my branch and the team's alpha branch, and fixed bugs for the beta.</td><td><code>f2f2883</code>, <code>c651eb2</code>, <code>419cf55</code>, <code>5b7c082</code>, <code>9d8a6d2</code></td></tr>
+      </tbody>
+    </table>
+    <p class="small">The team's repository is private, so commits are listed by ID. Graders can ask me for access.</p>
+
+    <h2>Why it matters for a tools role</h2>
+    <p>The objective database is the part I'd point a studio to. Before it, the task list lived inside one scene's HUD; I moved it into a shared data asset so every scene uses the same tasks and the same flags. Keeping game data in one place, where others can edit it without breaking scenes, is the kind of work a tools programmer does every day.</p>
+
+    <h2>Limits</h2>
+    <ul>
+      <li>This page lists only work in my own commits. Art, other systems and the overall design came from the rest of the team.</li>
+      <li>There is no public build or video yet, so the evidence is the code itself.</li>
+      <li>Some commits are small merge or clean-up commits; the table above names the ones with real changes.</li>
+    </ul>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p class="who">Peter Balasis, NJIT</p>
+      <ul>
+        <li><a href="mailto:peterbalasis8@gmail.com">peterbalasis8@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/peter-balasis-97398940a/">LinkedIn</a></li>
+        <li><a href="https://github.com/pb392">GitHub</a></li>
+        <li><a href="https://github.com/pb392/xenoshin-site">Site source</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
