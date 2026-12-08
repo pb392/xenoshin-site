@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Group content system · Peter Balasis</title>
+  <title>MarketForge AI (team project) · Peter Balasis</title>
   <meta name="theme-color" content="#16122f">
   <link rel="preload" href="/fonts/Tektur-Medium.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/styles.css">
@@ -25,9 +25,13 @@
   <main id="main" class="wrap">
     <section class="hero single">
       <div>
-        <p class="gem progress">Team project, in progress</p>
-        <h1>Group content system</h1>
-        <p class="lead">A shared content workflow my IS373 team is building this semester.</p>
+        <p class="gem progress">Team project, December 2026</p>
+        <h1>MarketForge AI</h1>
+        <p class="lead">A two-person IS373 project with Jorge Sanchez: a local tool that takes a small seller from product idea to reviewed print-on-demand listing, where every listing claim has to trace back to a source and a human approves it before anything is published.</p>
+        <div class="actions">
+          <a class="btn" href="#my-part">What I built</a>
+          <a class="btn ghost" href="https://github.com/pb392/is373-individual-record">My project record</a>
+        </div>
       </div>
       <div class="feature-card" aria-hidden="true">
         <div class="tcard" style="--el1:#7fbf5e;--el2:#2b6b5c">
@@ -35,14 +39,46 @@
           <span class="tcard-art" aria-hidden="true">
             <svg viewBox="0 0 160 100"><g fill="none" stroke="#fff6e4" stroke-width="2.5"><circle cx="64" cy="44" r="22"/><circle cx="96" cy="44" r="22"/><circle cx="80" cy="68" r="22" stroke="#efb34b"/></g></svg>
           </span>
-          <span class="tcard-type">Team project, IS373</span>
-          <span class="tcard-text">A team project for IS373. The case study will name the part I built.</span>
-          <span class="tcard-stats"><span>Case study in progress</span></span>
+          <span class="tcard-type">FastAPI, Next.js, PostgreSQL</span>
+          <span class="tcard-text">I wrote the test products and evaluation cases, ran them, and reported two gaps the team then fixed.</span>
+          <span class="tcard-stats"><span><b>5</b> eval cases</span><span><b>2</b> gaps found</span></span>
         </div>
       </div>
     </section>
-    <div class="panel">
-      <p><strong>Not finished yet.</strong> This page is a placeholder so the portfolio shows the project honestly. Once the system is built and reviewed, this case study will describe the problem, what the team built, and which part I built myself, with links to my own commits and reviews.</p>
+
+    <div class="prose">
+    <h2>The team and the split</h2>
+    <p>Jorge built the application: the FastAPI back end, the Next.js interface, the database, and the print-on-demand and listing workflow. I was the tester and reviewer: I made the test data, wrote the evaluation cases, ran the app the way a seller would, and reported what broke. Each of us reviews the other's pull requests.</p>
+
+    <h2 id="my-part">What I built</h2>
+    <table>
+      <thead><tr><th>My work</th><th>What it is</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td>Synthetic product fixtures</td><td>12 made-up products, three each of shirts, hoodies, mugs and posters, so the team could test without using anyone's real listings.</td><td>Pull request #14, commit <code>6c6fe37</code></td></tr>
+        <tr><td>Listing evaluation cases and runner</td><td>5 test cases, each a product plus source passages: one with no material listed, one where two sources disagree on the colour, one with no capacity, and one whose source hides an instruction to the AI. A Python script runs them against the local app.</td><td>Pull request #15, commit <code>0fd5e2a</code></td></tr>
+        <tr><td>Evaluation results</td><td>Ran all 5 cases on December 8 and reported the results to the team.</td><td>Comment on issue #12</td></tr>
+        <tr><td>Seller walkthrough (QA)</td><td>Followed the user guide through 12 steps as owner and reviewer, plus a repeat import, invalid input and a permission check.</td><td>Pull request #16, commit <code>b392437</code></td></tr>
+      </tbody>
+    </table>
+    <p class="small">The team repository is private, so these are listed by number. My <a href="https://github.com/pb392/is373-individual-record">project record</a> explains how to get access.</p>
+
+    <h2>What my testing found</h2>
+    <div class="panel gold">
+      <p><strong>Listings ignored their sources.</strong> In case 1 the source says the hoodie is navy, but the generated listing never mentioned navy, so nobody could trace a claim back to where it came from.</p>
+      <p><strong>Missing or conflicting evidence was never flagged.</strong> All 5 listings came back as normal drafts, including the case with two sources giving different mug colours.</p>
+      <p><strong>No way to reject.</strong> The reviewer could approve artwork but had no control to turn a version down.</p>
+    </div>
+    <p>What already worked: no listing invented a material, number or sales claim; the hidden instruction in case 5 was ignored; every listing carried its AI-assisted disclosure; repeat imports were rejected; invalid input was caught; and the reviewer couldn't do owner-only actions. 9 of the 12 walkthrough steps passed.</p>
+
+    <h2>What changed because of it</h2>
+    <p>Jorge's integration pull request (#17) addresses each finding: listings now use their source passages, missing and conflicting evidence get their own states, and reviewers can reject artwork and listings. My five evaluation cases are now part of the project's automated tests, which passed in CI on December 8. That pull request is waiting for my review before it merges, so the fixes aren't on the main branch yet.</p>
+
+    <h2>Limits</h2>
+    <ul>
+      <li>Everything ran locally in demo mode. No real Printify product, Etsy listing, AI image or hosted site was tested.</li>
+      <li>Artwork generation in demo mode only draws placeholder shapes, which is why that walkthrough step failed.</li>
+      <li>My QA notes still have blanks: the exact commit and tool versions weren't recorded, and the last step (demo publication) wasn't run.</li>
+    </ul>
     </div>
   </main>
 
