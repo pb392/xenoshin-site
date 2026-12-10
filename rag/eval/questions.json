@@ -139,11 +139,12 @@
       "tests": "coverage / latest event",
       "expect_status": "answered",
       "expect_sources": [
-        "S5-premier-2026-11-21"
+        "S6-premier-2026-12-05"
       ],
       "expect_terms": [
-        "November 21"
-      ]
+        "December 5"
+      ],
+      "note": "Expected answer moved from the Nov 21 Premier to the Dec 5 Premier on 2026-12-10, when S6 was imported (run 2026-12-10T1620Z failed R3 only because of this stale expectation)."
     },
     {
       "id": "R4",
