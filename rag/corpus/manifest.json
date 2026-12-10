@@ -1,5 +1,5 @@
 {
-  "corpus_version": "2026-11-23.2",
+  "corpus_version": "2026-12-10.1",
   "notice": "Unofficial Elestrals fan content. Card names and tournament facts only; no card text or card art is stored.",
   "sources": [
     {
@@ -55,6 +55,34 @@
       "published": "2026-11-21",
       "checked": "2026-11-23",
       "notes": "Placements, elements and the decklist are from TopElestrals. Archetype names are Peter's (author knowledge) and say so in each row's note."
+    },
+    {
+      "id": "S6-premier-2026-12-05",
+      "title": "December 5, 2026 Premier Webcam Tournament: winner and winning decklist",
+      "kind": "results",
+      "structured": "structured/S6-premier-2026-12-05.json",
+      "original_url": "https://play.elestrals.com/events/cmunbirpq000004kzzm8vaoi8",
+      "owner": "Elestrals LLC",
+      "permission": "Elestrals Fan Content Policy plus written permission from an Elestrals team member, 2026-11-23 (docs/permissions/elestrals-2026-11-23.png in the record repo), which covered public decklists; event dates and final positions are facts from the same public site. No player names are stored.",
+      "status": "externally_verified",
+      "version": 1,
+      "published": "2026-12-05",
+      "checked": "2026-12-10",
+      "notes": "Added after the 2026-12-10 reader review found the app missed this event."
+    },
+    {
+      "id": "S7-upcoming-events",
+      "title": "Upcoming Elestrals events (schedule from play.elestrals.com)",
+      "kind": "text",
+      "file": "text/S7-upcoming-events.md",
+      "original_url": "https://play.elestrals.com/events",
+      "owner": "Elestrals LLC",
+      "permission": "Elestrals Fan Content Policy plus written permission from an Elestrals team member, 2026-11-23 (docs/permissions/elestrals-2026-11-23.png in the record repo), which covered public decklists; event dates and final positions are facts from the same public site. No player names are stored.",
+      "status": "externally_verified",
+      "version": 1,
+      "published": "2026-12-10",
+      "checked": "2026-12-10",
+      "notes": "A schedule, kept as text so a future event is never treated as the latest result."
     },
     {
       "id": "S3-note-01",

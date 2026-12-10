@@ -171,6 +171,12 @@ def _placement_text(p: sqlite3.Row, t: sqlite3.Row) -> str:
     return f"{p['placement']} at {t['name']} ({_dates(t)}): {what}.{note}"
 
 
+NAMED_DATE = re.compile(
+    r"\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t(ember)?)?|oct(ober)?|nov(ember)?|dec(ember)?)\.? \d{1,2}\b"
+    r"|\b\d{1,2}/\d{1,2}\b"
+)
+
+
 def winner_facts(conn: sqlite3.Connection, q: str, tournaments: list[sqlite3.Row]) -> list[Evidence]:
     wants_win = WIN_WORDS.search(q) is not None
     wants_recent = RECENT_WORDS.search(q) is not None
@@ -179,6 +185,10 @@ def winner_facts(conn: sqlite3.Connection, q: str, tournaments: list[sqlite3.Row
         return []
     if tournaments:
         scope = tournaments
+    elif NAMED_DATE.search(q):
+        # The question names a date that matches no imported event (for example a future Premier).
+        # Don't fall back to other events' winners: the answer would be about the wrong event.
+        return []
     elif wants_recent:
         latest = latest_tournament(conn)
         scope = [latest] if latest else []

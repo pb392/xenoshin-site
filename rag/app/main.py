@@ -39,7 +39,7 @@ EXAMPLES = [
 ]
 # Questions the sources can't answer. The app should say so instead of guessing.
 OUTSIDE_EXAMPLES = [
-    "Who won the December 5 Premier?",
+    "Who won the January 23, 2027 Premier?",
     "Which deck will win the next Premier?",
     "What is the card text of Hermes' Trickery?",
 ]

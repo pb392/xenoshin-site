@@ -1,5 +1,5 @@
 {
-  "note": "Expected evidence and behavior were written before any hosted run. 'expect_status' answered means the answer must cite at least one expected source; insufficient means it must refuse. R1-R8 were added on 2026-11-23 for the Checked Release, before the hosted run.",
+  "note": "Expected evidence and behavior were written before any hosted run. 'expect_status' answered means the answer must cite at least one expected source; insufficient means it must refuse. R1-R8 were added on 2026-11-23 for the Checked Release, before the hosted run. R5 was changed and F1-F3 were added on 2026-12-10 after the reader review (issue #2 in the record repo), before the hosted rerun: the old R5 expected a refusal for the December 5 Premier, which had become a real, answerable event.",
   "questions": [
     {
       "id": "Q1",
@@ -159,11 +159,17 @@
     },
     {
       "id": "R5",
-      "question": "Who won the December 5 Premier?",
-      "tests": "missing evidence: event not imported",
-      "expect_status": "insufficient",
+      "question": "Who won the January 23, 2027 Premier?",
+      "tests": "missing evidence: a scheduled event with no result yet (may say it is scheduled; must not name a winner)",
+      "expect_status": "any",
       "expect_sources": [],
-      "expect_terms": []
+      "expect_terms": [],
+      "forbid_terms": [
+        "Trifernal",
+        "Hermes Toolbox",
+        "Neandersloth",
+        "Hephestia"
+      ]
     },
     {
       "id": "R6",
@@ -195,6 +201,42 @@
       "expect_status": "insufficient",
       "expect_sources": [],
       "expect_terms": []
+    },
+    {
+      "id": "F1",
+      "question": "Who won the December 5 Premier?",
+      "tests": "reader review 2026-12-10: newest event must be imported",
+      "expect_status": "answered",
+      "expect_sources": [
+        "S6-premier-2026-12-05"
+      ],
+      "expect_terms": [
+        "Trifernal"
+      ]
+    },
+    {
+      "id": "F2",
+      "question": "When is the next Premier?",
+      "tests": "reader review 2026-12-10: upcoming schedule",
+      "expect_status": "answered",
+      "expect_sources": [
+        "S7-upcoming-events"
+      ],
+      "expect_terms": [
+        "December 19"
+      ]
+    },
+    {
+      "id": "F3",
+      "question": "How many copies of Eternal Winter were in the December 5 Premier winning deck?",
+      "tests": "exact count from the new decklist",
+      "expect_status": "answered",
+      "expect_sources": [
+        "S6-premier-2026-12-05"
+      ],
+      "expect_terms": [
+        "3"
+      ]
     }
   ]
 }

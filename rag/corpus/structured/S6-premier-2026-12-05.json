@@ -1,0 +1,242 @@
+{
+  "source_id": "S6-premier-2026-12-05",
+  "privacy_note": "Player names are left out on purpose; the winner is stored by position only.",
+  "tournaments": [
+    {
+      "id": "T-PREMIER-2026-12-05",
+      "name": "December 5, 2026 Premier Webcam Tournament (hosted by Elestrals)",
+      "aliases": [
+        "december 5",
+        "dec 5",
+        "12/5",
+        "december premier",
+        "premier on december 5"
+      ],
+      "date_start": "2026-12-05",
+      "date_end": "2026-12-05",
+      "participants": 70,
+      "date_note": "70 players: 38 finished Swiss (up to 7 rounds, best of 3) and 32 dropped; the top 8 played an elimination bracket. Final standings on play.elestrals.com."
+    }
+  ],
+  "placements": [
+    {
+      "id": "p1",
+      "tournament": "T-PREMIER-2026-12-05",
+      "placement": "1st",
+      "archetype": "Hades deck with Trifernal and Neandersloth",
+      "elements": {},
+      "deck": "D-PREMIER-2026-12-05-1",
+      "featured_cards": [
+        "Trifernal - Champion of Hades",
+        "Neandersloth - Champion of Khione",
+        "Hades",
+        "Eternal Winter",
+        "Kryoling - Champion of Hades"
+      ],
+      "note": "Description from the decklist (its bosses); play.elestrals.com shows no archetype names. Positions 2-8 are recorded without decks; only the winning list is imported."
+    }
+  ],
+  "decks": [
+    {
+      "id": "D-PREMIER-2026-12-05-1",
+      "tournament": "T-PREMIER-2026-12-05",
+      "placement": "1st",
+      "original_url": "https://play.elestrals.com/decks/cmx9yk2h902x4zfqlb3j4q9re",
+      "complete": true,
+      "cards": [
+        {
+          "section": "main",
+          "name": "Paleoth - Champion of Khione",
+          "set": null,
+          "qty": 3
+        },
+        {
+          "section": "main",
+          "name": "Neandersloth - Champion of Khione",
+          "set": null,
+          "qty": 1
+        },
+        {
+          "section": "main",
+          "name": "Necruff - Champion of Hades",
+          "set": null,
+          "qty": 3
+        },
+        {
+          "section": "main",
+          "name": "Trifernal - Champion of Hades",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "main",
+          "name": "Kindleo",
+          "set": null,
+          "qty": 1
+        },
+        {
+          "section": "main",
+          "name": "Narpoon",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "main",
+          "name": "Kryoling - Champion of Hades",
+          "set": null,
+          "qty": 3
+        },
+        {
+          "section": "main",
+          "name": "Frosmite - Champion of Hades",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "main",
+          "name": "Chillalotl - Champion of Khione",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "main",
+          "name": "Eruption - Hephaestus' Jealousy",
+          "set": null,
+          "qty": 1
+        },
+        {
+          "section": "main",
+          "name": "Hades",
+          "set": null,
+          "qty": 3
+        },
+        {
+          "section": "main",
+          "name": "House of Hades",
+          "set": null,
+          "qty": 1
+        },
+        {
+          "section": "main",
+          "name": "Cryoblast",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "main",
+          "name": "Eternal Winter",
+          "set": null,
+          "qty": 3
+        },
+        {
+          "section": "main",
+          "name": "Divine Healing",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "main",
+          "name": "Altar of Stars",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "main",
+          "name": "Gorgon's Gaze",
+          "set": null,
+          "qty": 3
+        },
+        {
+          "section": "main",
+          "name": "Poison Tipped Arrow",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "main",
+          "name": "Shield of Achilles",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "spirit",
+          "name": "Teratlas",
+          "set": null,
+          "qty": 4
+        },
+        {
+          "section": "spirit",
+          "name": "Vipyro",
+          "set": null,
+          "qty": 5
+        },
+        {
+          "section": "spirit",
+          "name": "Leviaphin",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "spirit",
+          "name": "Flurrmine",
+          "set": null,
+          "qty": 9
+        },
+        {
+          "section": "side",
+          "name": "Kryoscorch - Champion of Hades",
+          "set": null,
+          "qty": 1
+        },
+        {
+          "section": "side",
+          "name": "Auraboros",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "side",
+          "name": "Tsunami",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "side",
+          "name": "Ice Age",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "side",
+          "name": "Resting on Your Laurels",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "side",
+          "name": "Pandora's Box",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "side",
+          "name": "Patroclus' Dice",
+          "set": null,
+          "qty": 1
+        },
+        {
+          "section": "side",
+          "name": "Spoiled Fruit",
+          "set": null,
+          "qty": 2
+        },
+        {
+          "section": "side",
+          "name": "Owlune",
+          "set": null,
+          "qty": 1
+        }
+      ]
+    }
+  ]
+}

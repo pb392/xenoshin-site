@@ -72,9 +72,9 @@ def test_missing_decklist_is_unknown_not_zero(loaded):
 
 def test_latest_event_and_coverage_line(loaded):
     conn, _, _ = loaded
-    assert "November 21, 2026 Premier" in coverage_line(conn)
+    assert "December 5, 2026 Premier" in coverage_line(conn)
     facts = structured_facts(conn, "Who won the last tournament?")
-    assert facts[0].text.startswith("1st at November 21, 2026 Premier") and facts[0].status == "externally_verified"
+    assert facts[0].text.startswith("1st at December 5, 2026 Premier") and facts[0].status == "externally_verified"
 
 
 def test_newer_imported_event_becomes_the_latest(conn, corpus):
@@ -83,8 +83,8 @@ def test_newer_imported_event_becomes_the_latest(conn, corpus):
         "owner": "test", "permission": "test fixture", "status": "externally_verified", "version": 1,
     }, {
         "source_id": "S2-test-newer",
-        "tournaments": [{"id": "T-TEST-2026-12-05", "name": "Test Premier", "aliases": ["test premier"], "date_start": "2026-12-05", "date_end": "2026-12-05"}],
-        "placements": [{"id": "t1", "tournament": "T-TEST-2026-12-05", "placement": "1st", "archetype": "Apollo Celestleo"}],
+        "tournaments": [{"id": "T-TEST-2027-03-06", "name": "Test Premier", "aliases": ["test premier"], "date_start": "2027-03-06", "date_end": "2027-03-06"}],
+        "placements": [{"id": "t1", "tournament": "T-TEST-2027-03-06", "placement": "1st", "archetype": "Apollo Celestleo"}],
         "decks": [],
     })
     run_import(conn, corpus, CountingEmbedder())
@@ -186,3 +186,25 @@ def test_timeout_while_reading_gemini_reply_becomes_provider_error(monkeypatch):
     with pytest.raises(providers.ProviderError):
         providers._post_json("https://example.test", "k", {}, retries=2)
     assert len(calls) == 3  # retried twice before giving up
+
+
+def test_reader_review_dec5_premier_and_schedule(loaded):
+    """Reader review 2026-12-10: the December 5 Premier was missing and upcoming events were unknown."""
+    conn, _, _ = loaded
+    from app.facts import coverage_line, structured_facts
+    win = " ".join(f.text for f in structured_facts(conn, "Who won the December 5 Premier?"))
+    assert "Trifernal" in win and "December 5, 2026 Premier" in win
+    assert "December 5, 2026 Premier" in coverage_line(conn)          # newest imported event
+    ew = " ".join(f.text for f in structured_facts(conn, "How many Eternal Winter in the December 5 Premier winning deck?"))
+    assert "3 in the main deck" in ew
+    upcoming = conn.execute("select count(*) from chunks where source_id='S7-upcoming-events' and text like '%December 19, 2026%'").fetchone()[0]
+    assert upcoming >= 1
+    assert conn.execute("select max(date_start) from tournaments").fetchone()[0] == "2026-12-05"  # schedule is not a result
+
+
+def test_unimported_date_gets_no_other_events_winner(loaded):
+    """A named date with no imported event must not borrow the latest winner."""
+    conn, _, _ = loaded
+    from app.facts import structured_facts
+    assert structured_facts(conn, "Who won the January 23, 2027 Premier?") == []
+    assert structured_facts(conn, "Who won the last tournament?")  # still answers without a date
