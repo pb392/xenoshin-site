@@ -30,7 +30,7 @@ jobs:
           echo "server never reached $want"; exit 1
       - name: Check both sites respond over HTTPS
         run: |
-          curl -fsS https://xenoshin.com/ | grep -q "I build and test the systems behind games"
+          curl -fsS https://xenoshin.com/ | grep -q "I build the tools and systems behind games"
           curl -fsS https://rag.xenoshin.com/health
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST https://rag.xenoshin.com/admin/import)" = 401
       - name: Run evaluation questions

@@ -36,7 +36,7 @@
       <figure class="shot"><img src="/art/elestrals.png" alt="" width="128" height="80"></figure>
     </section>
 
-    <div class="panel"><strong>Status (Checked Release, November 2026):</strong> hosted, with 7 sources and dated results from the live site below. Every number on this page links to the run it came from.</div>
+    <div class="panel"><strong>Status (updated December 10, 2026):</strong> hosted, with 9 sources, the latest being the December 5 Premier and the upcoming Premier schedule. Dated results from the live site are below. Every number on this page links to the run it came from.</div>
 
     <h2>The problem</h2>
     <p>Players preparing for a tournament want to know what's winning, but the information is scattered across official articles, community results sites and people's own notes. A general chatbot may confidently invent decklists. This app answers only from sources it has imported, and says so when it can't.</p>
@@ -93,15 +93,19 @@
 
     <h2>Limits</h2>
     <ul>
-      <li>The data is small: the Worlds summary and winning decklist, two Premiers (top 8 and the winning decklist each), and three sets of my own notes. Only winning decklists are imported, so the app can't count cards in other decks and says so.</li>
+      <li>The data is small: the Worlds summary and winning decklist, three Premiers (results and the winning decklist each), the upcoming Premier schedule, and three sets of my own notes. Only winning decklists are imported, so the app can't count cards in other decks and says so.</li>
       <li>The Columbus Open results come only from my notes; TopElestrals hasn't posted them.</li>
       <li>Archetype names for the November 21 Premier are mine; TopElestrals shows only elements. Each result says which part came from where.</li>
       <li>17 questions is a small test. A citation shows where an answer came from; it doesn't guarantee every sentence is right.</li>
     </ul>
 
+    <h2>What a reader found</h2>
+    <p>In the December 10 reader review (<a href="https://github.com/pb392/is373-individual-record/issues/2">issue #2</a>), "Who won the most recent event" got the November Premier, because the December 5 Premier hadn't been imported yet, and "When is the next Discord Premier?" got "no source". I imported the December 5 results and the upcoming schedule from play.elestrals.com, and added the word players actually use ("Discord Premier"). Both questions now get the right answer with a citation. While testing, I also stopped the app from answering a question about an event it doesn't have with the latest winner instead (<a href="https://github.com/pb392/is373-individual-record/issues/2#issuecomment-7592541373">fix and retry</a>).</p>
+
     <h2>What I'd do next</h2>
     <ul>
-      <li>Import new Premiers automatically when TopElestrals posts them, instead of by hand.</li>
+      <li>Import new Premiers, the schedule and the banlist automatically: a scheduled job that checks play.elestrals.com every few hours and publishes only if every check passes.</li>
+      <li>Answer card legality questions (banned, limited to 1, semi-limited to 2) from the official banlist, with the date it was read.</li>
       <li>Grow the question set from real questions players ask, and track the pass rate over time.</li>
     </ul>
 
