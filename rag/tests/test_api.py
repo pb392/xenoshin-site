@@ -70,4 +70,4 @@ def test_theme_assets_and_example_groups(client):
     assert client.get("/static/app.css").status_code == 200
     assert client.get("/static/fonts/Tektur-Medium.woff").status_code == 200
     home = client.get("/").text
-    assert "Try a question the sources answer" in home and "Who won the December 5 Premier?" in home
+    assert "Try a question the sources answer" in home and "Who won the January 23, 2027 Premier?" in home
