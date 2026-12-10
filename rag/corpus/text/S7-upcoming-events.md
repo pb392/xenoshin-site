@@ -4,14 +4,14 @@ Event dates and types copied as facts from the public Events page on play.elestr
 
 ## Upcoming Premier Webcam Tournaments
 
-Elestrals hosts the online Premier Webcam Tournaments, about every two weeks. As of 2026-12-10 the Events page lists these upcoming Premiers:
+Elestrals hosts the online Premier Webcam Tournaments, about every two weeks. They are played over webcam in the Elestrals Premier Discord server, so players often call them Discord Premiers. As of 2026-12-10 the Events page lists these upcoming Premiers (Discord Premiers), next one first:
 
 - December 19, 2026, 6:00 PM UTC: December 19, 2026 Premier Webcam Tournament (hosted by Elestrals), online.
 - January 9, 2027, 12:00 PM UTC: January 9, 2027 Premier Webcam Tournament (hosted by Elestrals), online.
 - January 23, 2027, 6:00 PM UTC: January 23, 2027 Premier Webcam Tournament (hosted by Elestrals), online.
 - February 6, 2027, 3:00 PM UTC: February 6, 2027 Premier Webcam Tournament (hosted by Elestrals), online.
 
-The most recent completed Premier is the December 5, 2026 Premier.
+The next Premier (Discord Premier) is on December 19, 2026. The most recent completed Premier is the December 5, 2026 Premier.
 
 ## Other event types
 

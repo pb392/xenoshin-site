@@ -237,6 +237,18 @@
       "expect_terms": [
         "3"
       ]
+    },
+    {
+      "id": "F4",
+      "question": "When is the next Discord Premier?",
+      "tests": "reader review 2026-12-10, exact wording: players call Premiers 'Discord Premiers'",
+      "expect_status": "answered",
+      "expect_sources": [
+        "S7-upcoming-events"
+      ],
+      "expect_terms": [
+        "December 19"
+      ]
     }
   ]
 }

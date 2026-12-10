@@ -1,5 +1,5 @@
 {
-  "corpus_version": "2026-12-10.1",
+  "corpus_version": "2026-12-10.2",
   "notice": "Unofficial Elestrals fan content. Card names and tournament facts only; no card text or card art is stored.",
   "sources": [
     {
@@ -79,7 +79,7 @@
       "owner": "Elestrals LLC",
       "permission": "Elestrals Fan Content Policy plus written permission from an Elestrals team member, 2026-11-23 (docs/permissions/elestrals-2026-11-23.png in the record repo), which covered public decklists; event dates and final positions are facts from the same public site. No player names are stored.",
       "status": "externally_verified",
-      "version": 1,
+      "version": 2,
       "published": "2026-12-10",
       "checked": "2026-12-10",
       "notes": "A schedule, kept as text so a future event is never treated as the latest result."
