@@ -6,7 +6,7 @@
   <title>Team Stellar Unity game · Peter Balasis</title>
   <meta name="theme-color" content="#16122f">
   <link rel="preload" href="/fonts/Tektur-Medium.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=73661ab99b">
+  <link rel="stylesheet" href="/styles.css?v=b43a034aa2">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -29,10 +29,45 @@
         <h1>Team Stellar Unity game</h1>
         <p class="lead">A semester-long game built in Unity by seven students: four programmers from IT286 and three artists from AD463. It's set in a hotel, where the player works through a chain of tasks and locked-room puzzles. I built a large share of the gameplay systems.</p>
         <div class="actions">
-          <a class="btn" href="#my-part">What I built</a>
+          <a class="btn" href="#play">Play the game</a>
+          <a class="btn ghost" href="#my-part">What I built</a>
         </div>
       </div>
       <figure class="shot"><img src="/art/stellar.png" alt="" width="128" height="80"></figure>
+    </section>
+
+    <section aria-labelledby="play">
+      <h2 id="play">Play it in your browser</h2>
+      <!-- New release: replace games/stellar/Build, then change the version here (data-version) and in "Version" below. -->
+      <div class="game" id="game" data-version="1.0">
+        <canvas id="game-canvas" tabindex="-1" aria-label="Team Stellar game"></canvas>
+        <div class="game-cover">
+          <button class="btn" id="game-play" type="button">Play</button>
+          <progress id="game-bar" max="1" value="0" aria-label="Loading the game" hidden></progress>
+          <p id="game-status" role="status">About 110 MB to download. Needs a computer with a keyboard and mouse.</p>
+        </div>
+        <noscript><p>The game needs JavaScript.</p></noscript>
+      </div>
+      <div class="game-info">
+        <p class="gem live">Version 1.0</p>
+        <button class="btn ghost" id="game-full" type="button" hidden>Full screen</button>
+      </div>
+      <div class="prose">
+        <p>You're McGruff, hired by the mob boss Salvatore to find out what happened to Rosie, a woman who vanished from a grand hotel. Search the abandoned building, crack its locks, and use the Chronolocket to step back to the night she disappeared. What you do there decides which of the two endings you get.</p>
+        <table>
+          <thead><tr><th>Action</th><th>Key</th></tr></thead>
+          <tbody>
+            <tr><td>Move, look</td><td>W A S D or arrow keys, mouse</td></tr>
+            <tr><td>Interact</td><td>F</td></tr>
+            <tr><td>Sprint, jump</td><td>Left Shift, Space</td></tr>
+            <tr><td>Crouch, crawl</td><td>Z, C</td></tr>
+            <tr><td>Inventory, task list</td><td>E, Q</td></tr>
+            <tr><td>Chronolocket (time travel)</td><td>Tab</td></tr>
+            <tr><td>Pause and save</td><td>P</td></tr>
+          </tbody>
+        </table>
+        <p class="small">Saved games stay in this browser on this computer. Crouch with Z, not Ctrl: in some browsers Ctrl+W closes the tab.</p>
+      </div>
     </section>
 
     <div class="prose">
@@ -56,7 +91,7 @@
     <h2>Limits</h2>
     <ul>
       <li>This page lists only work in my own commits. Art, other systems and the overall design came from the rest of the team.</li>
-      <li>There is no public build or video yet, so the evidence is the code itself.</li>
+      <li>The web build above is the team's whole game, not only my part. There is no video yet.</li>
       <li>Some commits are small merge or clean-up commits; the table above names the ones with real changes.</li>
     </ul>
     </div>
@@ -84,5 +119,6 @@
       </ul>
     </div>
   </footer>
+  <script src="/games/stellar/player.js" defer></script>
 </body>
 </html>

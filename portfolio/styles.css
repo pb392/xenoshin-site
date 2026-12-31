@@ -135,6 +135,19 @@ td { overflow-wrap: anywhere; }
 .steps h3 { margin: 10px 0 6px; }
 .steps p { margin: 0; color: var(--haze); font-size: .97rem; }
 
+/* ---------- playable game ---------- */
+.game { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); border: 2px solid var(--rim); border-radius: 12px; }
+.game canvas { display: block; width: 100%; height: 100%; outline: none; }
+.game:fullscreen { border: 0; border-radius: 0; }
+.game-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; text-align: center; }
+.game.running .game-cover { display: none; }
+.game-cover p { margin: 0; color: var(--haze); }
+.game-cover progress { width: min(320px, 80%); accent-color: var(--pink); }
+button.btn { border: 0; cursor: pointer; }
+[hidden] { display: none !important; }
+.game-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-top: 14px; }
+.game-info .gem { margin: 0; font-size: 1rem; }
+
 /* ---------- more projects / back home ---------- */
 .more { margin-top: 72px; padding-top: 8px; border-top: 1px solid var(--rim); }
 .more .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; }
